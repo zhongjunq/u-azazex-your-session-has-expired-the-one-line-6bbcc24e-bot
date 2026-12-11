@@ -14,6 +14,10 @@ LINE = (
 
 
 def main() -> None:
+    if len(LINE) > 199:
+        raise SystemExit(f"entry line is {len(LINE)} characters, over the 199 limit")
+    if "\n" in LINE or not LINE.strip():
+        raise SystemExit("entry line must be exactly one non-blank line")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
